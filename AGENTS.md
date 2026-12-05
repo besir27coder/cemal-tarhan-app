@@ -8,3 +8,4 @@
 - Authorship is credited only to MBD Sanal Manajerlik ve Reklamcılık Anonim Şirketi; never present a builder tool or AI as the author.
 - Account features, server favorites, stock alerts, push notifications and barcode search depend on backend work described in `docs/lovable-backend.md`; database changes are made in Lovable, not by hand.
 - Design: black and white brand, BrandMark monogram icons in `assets/`, generous spacing, haptic feedback on key actions, Turkish copy throughout.
+- Do not use expo-router `<Link asChild>` around Pressables with array or function styles (expo-router's Slot throws). Navigate with `router.push` from `onPress` instead.

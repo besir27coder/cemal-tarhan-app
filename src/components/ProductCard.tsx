@@ -1,7 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
-import { Link } from "expo-router";
+import { router } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Price } from "./Price";
 import { imageFor } from "@/lib/format";
@@ -14,23 +14,22 @@ export function ProductCard({ product, width }: { product: Product; width: numbe
   const fav = isFavorite(product.id);
   const soldOut = product.sizes.length === 0;
   return (
-    <Link href={{ pathname: "/urun/[id]", params: { id: product.id } }} asChild>
-      <Pressable style={{ width }} accessibilityLabel={`${product.name}, ürün sayfasını aç`}>
+    <Pressable style={{ width }} accessibilityRole="button" accessibilityLabel={`${product.name}, ürün sayfasını aç`}
+      onPress={() => router.push({ pathname: "/urun/[id]", params: { id: product.id } })}>
         <View style={[styles.imageBox, { height: width * 1.15 }]}>
           <Image source={imageFor(product)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} accessibilityLabel={product.imageAlt} />
           {(product.badge || product.isNew || soldOut) && (
             <Text style={[styles.badge, soldOut && { backgroundColor: colors.muted }]}>{soldOut ? "TÜKENDİ" : product.badge ?? "YENİ"}</Text>
           )}
           <Pressable hitSlop={10} accessibilityLabel={fav ? "Favorilerden çıkar" : "Favorilere ekle"}
-            onPress={(e) => { e.preventDefault(); Haptics.selectionAsync().catch(() => {}); toggleFavorite(product.id); }} style={styles.heart}>
+            onPress={() => { Haptics.selectionAsync().catch(() => {}); toggleFavorite(product.id); }} style={styles.heart}>
             <Ionicons name={fav ? "heart" : "heart-outline"} size={18} color={fav ? colors.sale : colors.ink} />
           </Pressable>
         </View>
         <Text style={styles.meta}>{product.sizes.length ? `${product.sizes.length} beden` : "Stok yok"}</Text>
         <Text style={styles.name} numberOfLines={2}>{product.name}</Text>
         <Price price={product.price} basePrice={product.basePrice} salePrice={product.salePrice} />
-      </Pressable>
-    </Link>
+    </Pressable>
   );
 }
 

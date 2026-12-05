@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { Link } from "expo-router";
+import { router } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { CATEGORY_TREE, slugify } from "@/lib/format";
 import { useStore } from "@/lib/store";
@@ -17,25 +17,21 @@ export default function Categories() {
     <ScrollView contentContainerStyle={styles.content}>
       {CATEGORY_TREE.filter((c) => filled.has(c.id)).map((category) => (
         <View key={category.id} style={styles.block}>
-          <Link href={{ pathname: "/kategori/[...path]", params: { path: [category.id] } }} asChild>
-            <Pressable style={styles.main}>
+          <Pressable style={styles.main} onPress={() => router.push({ pathname: "/kategori/[...path]", params: { path: [category.id] } })}>
               <View>
                 <Text style={styles.mainTitle}>{category.name}</Text>
                 <Text style={styles.mainCount}>{count(category.id)} model</Text>
               </View>
               <Ionicons name="arrow-forward" size={20} color={colors.white} />
-            </Pressable>
-          </Link>
+          </Pressable>
           {category.subs.map((sub) => `${category.id}/${slugify(sub)}`).filter((path) => filled.has(path)).map((path) => {
             const sub = category.subs.find((s) => `${category.id}/${slugify(s)}` === path)!;
             return (
-              <Link key={path} href={{ pathname: "/kategori/[...path]", params: { path: path.split("/") } }} asChild>
-                <Pressable style={styles.sub}>
+              <Pressable key={path} style={styles.sub} onPress={() => router.push({ pathname: "/kategori/[...path]", params: { path: path.split("/") } })}>
                   <Text style={styles.subTitle}>{sub}</Text>
                   <Text style={styles.subCount}>{count(path)}</Text>
                   <Ionicons name="chevron-forward" size={18} color={colors.muted} />
-                </Pressable>
-              </Link>
+              </Pressable>
             );
           })}
         </View>

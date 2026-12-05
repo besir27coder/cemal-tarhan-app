@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Image } from "expo-image";
-import { Link } from "expo-router";
+import { router } from "expo-router";
 import * as Linking from "expo-linking";
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
@@ -68,16 +68,14 @@ export default function Home() {
           <Text style={styles.section}>Öne çıkanlar</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingRight: 16 }} style={{ marginHorizontal: -16, paddingLeft: 16 }}>
             {featured.map((p) => (
-              <Link key={p.id} href={{ pathname: "/urun/[id]", params: { id: p.id } }} asChild>
-                <Pressable style={[styles.feature, { width: width * 0.62 }]}>
+              <Pressable key={p.id} style={[styles.feature, { width: width * 0.62 }]} onPress={() => router.push({ pathname: "/urun/[id]", params: { id: p.id } })}>
                   <Image source={imageFor(p, "large")} style={StyleSheet.absoluteFill} contentFit="cover" />
                   <View style={styles.featureShade} />
                   <View style={styles.featureText}>
                     <Text style={styles.featureName} numberOfLines={2}>{p.name}</Text>
                     <Text style={styles.featurePrice}>{tl(p.price)}</Text>
                   </View>
-                </Pressable>
-              </Link>
+              </Pressable>
             ))}
           </ScrollView>
         </>

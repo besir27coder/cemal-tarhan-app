@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Cemal Tarhan",
+    "slug": "cemal-tarhan",
+    "scheme": "cemaltarhan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#ffffff",
+    "ios": {
+      "bundleIdentifier": "com.cemaltarhan.app",
+      "supportsTablet": false,
+      "associatedDomains": ["applinks:cemaltarhan.com"],
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "com.cemaltarhan.app",
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#0a0a0a" },
+      "edgeToEdgeEnabled": true,
+      "intentFilters": [
+        { "action": "VIEW", "autoVerify": true, "data": [{ "scheme": "https", "host": "cemaltarhan.com", "pathPrefix": "/urun" }, { "scheme": "https", "host": "cemaltarhan.com", "pathPrefix": "/kategori" }], "category": ["BROWSABLE", "DEFAULT"] }
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 160, "backgroundColor": "#0a0a0a" }]
+    ],
+    "experiments": { "typedRoutes": true },
+    "extra": { "apiBaseUrl": "https://cemaltarhan.com" }
+  }
+}

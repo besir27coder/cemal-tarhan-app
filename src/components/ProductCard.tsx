@@ -18,8 +18,8 @@ export function ProductCard({ product, width }: { product: Product; width: numbe
       onPress={() => router.push({ pathname: "/urun/[id]", params: { id: product.id } })}>
         <View style={[styles.imageBox, { height: width * 1.15 }]}>
           <Image source={imageFor(product)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} accessibilityLabel={product.imageAlt} />
-          {(product.badge || product.isNew || soldOut) && (
-            <Text style={[styles.badge, soldOut && { backgroundColor: colors.muted }]}>{soldOut ? "TÜKENDİ" : product.badge ?? "YENİ"}</Text>
+          {(!!product.badge?.trim() || product.isNew || soldOut) && (
+            <Text style={[styles.badge, soldOut && { backgroundColor: colors.muted }]}>{soldOut ? "TÜKENDİ" : product.badge?.trim() || "YENİ"}</Text>
           )}
           <Pressable hitSlop={10} accessibilityLabel={fav ? "Favorilerden çıkar" : "Favorilere ekle"}
             onPress={() => { Haptics.selectionAsync().catch(() => {}); toggleFavorite(product.id); }} style={styles.heart}>
